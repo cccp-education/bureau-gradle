@@ -14,3 +14,5 @@
 . ✅ Gouvernance : rapport `004-…`, INDEX, SESSIONS_HISTORY, BACKLOG, archive,
    PROMPT_REPRISE (BUREAU-2 → session 005).
 . Rapport `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
+
+[2026-11-30] Session 005 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.

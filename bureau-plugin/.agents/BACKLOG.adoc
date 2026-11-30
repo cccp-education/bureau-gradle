@@ -1,81 +1,82 @@
-= BACKLOG.adoc — bureau-gradle
+= BACKLOG.adoc â bureau-gradle
 :jbake-status: EAGER
 
-== EPIC BUREAU — 8 US, ~16 pts
+== EPIC BUREAU â 8 US, ~16 pts
 
 [cols="1,3,1,1", options="header"]
 |===
 | US | Description | Pts | Statut
-| BUREAU-0 | Cadrage EPIC | 1 | ✅ TERMINÉ (S-010)
-| BUREAU-1 | Bootstrap borough | 2 | ✅ TERMINÉ (S-001)
-| BUREAU-2 | CreateOffice task | 2 | 🔴 À FAIRE
-| BUREAU-3 | PullMaterial task | 2 | 🔴 À FAIRE
-| BUREAU-4 | Tool aggregation | 3 | 🔴 À FAIRE
-| BUREAU-5 | Diagnostics extraction | 2 | 🔴 À FAIRE
-| BUREAU-6 | Docker image | 2 | 🔴 À FAIRE
-| BUREAU-7 | Publication JitPack (canal unique CNV-17) | 2 | ✅ TERMINÉ (S-002)
-| BUREAU-8 | `OfficeLayoutContract` (modèle canonique des zones `office/`) + tâche `verifyOfficeLayout` (garde anti-drift) | 2 | 🔴 À FAIRE
+| BUREAU-0 | Cadrage EPIC | 1 | â TERMINÃ (S-010)
+| BUREAU-1 | Bootstrap borough | 2 | â TERMINÃ (S-001)
+| BUREAU-2 | CreateOffice task | 2 | ð´ Ã FAIRE
+| BUREAU-3 | PullMaterial task | 2 | ð´ Ã FAIRE
+| BUREAU-4 | Tool aggregation | 3 | ð´ Ã FAIRE
+| BUREAU-5 | Diagnostics extraction | 2 | ð´ Ã FAIRE
+| BUREAU-6 | Docker image | 2 | ð´ Ã FAIRE
+| BUREAU-7 | Publication JitPack (canal unique CNV-17) | 2 | â TERMINÃ (S-002)
+| BUREAU-8 | `OfficeLayoutContract` (modÃ¨le canonique des zones `office/`) + tÃ¢che `verifyOfficeLayout` (garde anti-drift) | 2 | ð´ Ã FAIRE
 |===
 
 '''
-== Observations — audit chaîne de livraison & accessibilité (2026-11-01)
+== Observations â audit chaÃ®ne de livraison & accessibilitÃ© (2026-11-01)
 
-_Constat mesuré sur disque._
+_Constat mesurÃ© sur disque._
 
 [cols="1,4,2", options="header"]
 |===
 | # | Constat | Recommandation
 
 | O-1
-| Le borough est un **stub** : 3 fichiers `.kt`, 1 test, **aucune CI**. `createOffice`, `createItems` et `syncMaterial` ne sont pas implémentés.
-| Prioriser `BUREAU-2`/`BUREAU-3` : sans transport du matériel, la boîte de formation ne peut pas être assemblée.
+| Le borough est un **stub** : 3 fichiers `.kt`, 1 test, **aucune CI**. `createOffice`, `createItems` et `syncMaterial` ne sont pas implÃ©mentÃ©s.
+| Prioriser `BUREAU-2`/`BUREAU-3` : sans transport du matÃ©riel, la boÃ®te de formation ne peut pas Ãªtre assemblÃ©e.
 
 | O-2
-| Les boroughs producteurs **hardcodent** les chemins d'`office/` (drift constaté sur `office/sites/cheroliv/...` vs `office/sites/cheroliv.com/`).
+| Les boroughs producteurs **hardcodent** les chemins d'`office/` (drift constatÃ© sur `office/sites/cheroliv/...` vs `office/sites/cheroliv.com/`).
 | `BUREAU-8` : `OfficeLayoutContract` + `verifyOfficeLayout` pour tuer la classe de bug.
 
 | O-3
-| `syncMaterial` devra transporter non seulement les `.adoc` mais aussi les livrables **accessibles** (HTML/EPUB, vidéo sous-titrée/audiodécrite) et leur **rapport d'audit**.
-| Étendre le contrat de matériel (`MaterialUpdateContract`) pour inclure le type de livrable et le rapport d'accessibilité ; refuser un livrable déclaré accessible sans rapport.
+| `syncMaterial` devra transporter non seulement les `.adoc` mais aussi les livrables **accessibles** (HTML/EPUB, vidÃ©o sous-titrÃ©e/audiodÃ©crite) et leur **rapport d'audit**.
+| Ãtendre le contrat de matÃ©riel (`MaterialUpdateContract`) pour inclure le type de livrable et le rapport d'accessibilitÃ© ; refuser un livrable dÃ©clarÃ© accessible sans rapport.
 |===
 
 == Renforcement BUREAU-2/BUREAU-3
 
-* `BUREAU-2` (createOffice) : devient prérequis de l'assemblage de la boîte (structure `office/`
+* `BUREAU-2` (createOffice) : devient prÃ©requis de l'assemblage de la boÃ®te (structure `office/`
   conforme, `metadata.json`, versioning).
-* `BUREAU-3` (pullMaterial) : le transport doit être **neutre du type de livrable** (source,
-  HTML, EPUB, PDF, vidéo, rapport d'audit) et ne jamais exécuter de LLM ni de rendu.
-* Critère de sortie commun : un office créé par `createOffice` puis synchronisé par
+* `BUREAU-3` (pullMaterial) : le transport doit Ãªtre **neutre du type de livrable** (source,
+  HTML, EPUB, PDF, vidÃ©o, rapport d'audit) et ne jamais exÃ©cuter de LLM ni de rendu.
+* CritÃ¨re de sortie commun : un office crÃ©Ã© par `createOffice` puis synchronisÃ© par
   `pullMaterial` est inspectable par `academy` sans correction manuelle.
 
-== Ordre d'exécution
+== Ordre d'exÃ©cution
 
-. BUREAU-1 (bootstrap) ✅ EN COURS
+. BUREAU-1 (bootstrap) â EN COURS
 . BUREAU-2 (createOffice)
 . BUREAU-3 (pullMaterial)
-. BUREAU-5 (diagnostics, peut se faire en parallèle de US-2/3)
+. BUREAU-5 (diagnostics, peut se faire en parallÃ¨le de US-2/3)
 . BUREAU-4 (tool aggregation, le plus complexe)
 . BUREAU-6 (Docker)
-. BUREAU-7 (publication) ✅ TERMINÉ (JitPack, S-002)
+. BUREAU-7 (publication) â TERMINÃ (JitPack, S-002)
 
 '''
-== Historique — Session 003 — CNV-17 (JitPack canal unique)
+== Historique â Session 003 â CNV-17 (JitPack canal unique)
 
-* Décision pilote : JitPack = **canal unique** des artefacts publics. Maven
-  Central (nmcp) et le Gradle Plugin Portal ne sont plus publiés pour
+* DÃ©cision pilote : JitPack = **canal unique** des artefacts publics. Maven
+  Central (nmcp) et le Gradle Plugin Portal ne sont plus publiÃ©s pour
   `foundry/public/**` ; `foundry/private/**` et `office/**` exclus.
-* `BUREAU-7` (publication) est soldé par JitPack : `bureau-plugin 0.0.1` servi
+* `BUREAU-7` (publication) est soldÃ© par JitPack : `bureau-plugin 0.0.1` servi
   en `com.github.cccp-education.bureau-gradle:bureau-plugin:0.0.1`.
 * Shim `conventions-plugin:0.0.17`, plateforme N0 `workspace-bom:0.0.136`.
 * Rapport : `.agents/sessions/003-cnv-17-jitpack-channel.adoc`
 
-== Historique — Session 004 — GBL-014-5 / GBL-014-4 (canal dual + D5)
+== Historique â Session 004 â GBL-014-5 / GBL-014-4 (canal dual + D5)
 
 * `settings.gradle.kts` (racine + sous-build) conditionnels `-Pchannel`
-  (défaut `jitpack` ; JitPack repo + shim seulement en `jitpack`).
-* Correctif D5 : bloc `repositories {}` de projet supprimé (il supplantait le
-  `dependencyResolutionManagement`) ; 2 `platform(BOM JitPack)` retirées,
-  versions portées par le catalogue local.
-* Shim conventions `0.0.18` → `0.0.19`.
+  (dÃ©faut `jitpack` ; JitPack repo + shim seulement en `jitpack`).
+* Correctif D5 : bloc `repositories {}` de projet supprimÃ© (il supplantait le
+  `dependencyResolutionManagement`) ; 2 `platform(BOM JitPack)` retirÃ©es,
+  versions portÃ©es par le catalogue local.
+* Shim conventions `0.0.18` â `0.0.19`.
 * Aucun code Kotlin, aucun test, aucune publication.
 * Rapport : `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`
+**OK 2026-11-30 (canal dual)** - Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut central ; migration central + conventions 0.0.20 + BOM 0.0.140.
