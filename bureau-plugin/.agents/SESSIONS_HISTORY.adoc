@@ -34,3 +34,5 @@ déclenchée ; aucun test local. Rapport
 retirées — versions portées par le catalogue local. Shim conventions repoinné
 `0.0.19`. Aucune CI, aucun test, aucune publication. Rapport
 `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
+
+[2026-11-30] Session 005 — canal dual + bureau 0.0.1. Ajout nmcp settings ; publication bureau-plugin 0.0.1 (Central + Portal) ; defaut central ; conventions 0.0.20.
