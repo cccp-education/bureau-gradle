@@ -27,7 +27,7 @@ gradlePlugin {
         register("bureau") {
             id = "education.cccp.bureau"
             displayName = "Bureau Gradle Plugin"
-            description = "Learner entry point CLI/Docker for education.ccp ecosystem — create office, create items via OSS tools, consume purchased training"
+            description = "Learner entry point CLI/Docker for education.cccp ecosystem — create office, create items via OSS tools, consume purchased training"
             implementationClass = "bureau.BureauPlugin"
             tags = listOf("cccp", "bureau", "office", "learner", "education")
         }
