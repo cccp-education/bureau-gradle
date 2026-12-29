@@ -10,3 +10,7 @@
 * Bloc redondant `cucumberTest` (`failOnNoDiscoveredTests = false`) supprimé.
 * `compileKotlin` + `validatePlugins` + `help` VERTS ; aucun bump/publication/tag.
 * Commit `6b254cc`. Rapport `bureau-gradle/bureau-plugin/.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== Session 008 — CNV-21-4 rollout settings plugin build.workspace
+
+* Settings plugin 0.0.57 + catalogue 0.268.

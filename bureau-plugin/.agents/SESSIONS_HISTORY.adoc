@@ -63,3 +63,5 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 * `compileKotlin` + `validatePlugins` (plugin) et `help` (racine) VERTS ;
   aucun bump, aucune publication, aucun tag ; surface consommateur ? non.
 * Commit `6b254cc`. Rapport `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+* Session 008 (2026-12-29) — CNV-21-4 rollout settings plugin `build.workspace` : conventions `0.0.57`, catalogue `0.0.268`, plugins conventions sans version ; compileKotlin + compileTestKotlin + validatePlugins VERTS (ktlintCheck rouge préexistant sur `BureauPluginTest.kt`). Aucun bump/publication. Rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`.

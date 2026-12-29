@@ -1,10 +1,10 @@
 plugins {
     id("com.gradle.plugin-publish") version libs.versions.plugin.publish
-    id("education.cccp.build.gradle-plugin") version "0.0.56"
-    id("education.cccp.build.publishing") version "0.0.56"
-    id("education.cccp.build.lint") version "0.0.56"
-    id("education.cccp.build.functional-test") version "0.0.56"
-    id("education.cccp.build.cucumber") version "0.0.56"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
+    id("education.cccp.build.functional-test")
+    id("education.cccp.build.cucumber")
 }
 
 group = "education.cccp"

@@ -31,3 +31,7 @@ Aucun test modifié ni ajouté. Suppression du contournement `cucumberTest`
 (`failOnNoDiscoveredTests = false`) ; comportement désormais porté par la
 convention `0.0.56`. Preuve = `compileKotlin` + `validatePlugins` + `help`
 VERTS (local = build, tests = CI).
+
+== Session 008 — CNV-21-4 rollout settings plugin build.workspace
+
+* Aucun test modifié.

@@ -1,4 +1,12 @@
 = PROMPT_REPRISE — bureau-plugin
+== Session 008 — CNV-21-4 rollout settings plugin `build.workspace` (2026-12-29)
+
+* Conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions` (canal,
+  repos, catalogue `ws`, shim) ; plugins conventions sans version.
+* `compileKotlin` + `compileTestKotlin` + `validatePlugins` VERTS ;
+  `ktlintCheck` rouge préexistant (`BureauPluginTest.kt`, non modifié).
+* Aucun bump/publication/tag ; surface consommateur non modifiée.
+  Rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`.
 :session: 007
 :date: 2026-12-29
 :etat: OK — S-007 : rollout conventions 0.0.56 (6 pins), bloc cucumberTest redondant supprimé.
