@@ -16,3 +16,5 @@
 * `ktlintCheck` rouge **préexistant** (2 violations `src/test/.../BureauPluginTest.kt`,
   non modifié par la session).
 * Aucun test local, zéro secret, aucun bump/publication/tag. Surface : **non**.
+
+* Aucun workflow CI dans `bureau-gradle` ; compiles + validatePlugins VERTS localement (ktlintCheck rouge préexistant sur `BureauPluginTest.kt`, non modifié).
