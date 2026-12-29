@@ -1,10 +1,10 @@
 plugins {
     id("com.gradle.plugin-publish") version libs.versions.plugin.publish
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.functional-test") version "0.0.56"
+    id("education.cccp.build.cucumber") version "0.0.56"
 }
 
 group = "education.cccp"
@@ -12,12 +12,6 @@ version = "0.0.1"
 
 dependencies {
     implementation(libs.kotlin.gradle.plugin)
-}
-
-// No `.feature` files yet (BUREAU-2+): keep `check` green. `configureEach` is
-// safe: the `cucumber` convention registers the task in `afterEvaluate`.
-tasks.withType<Test>().matching { it.name == "cucumberTest" }.configureEach {
-    failOnNoDiscoveredTests = false
 }
 
 gradlePlugin {
