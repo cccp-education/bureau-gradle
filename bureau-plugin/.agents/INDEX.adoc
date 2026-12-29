@@ -1,7 +1,8 @@
 = INDEX.adoc — Roadmap & Statut EPICs — bureau-gradle
 :jbake-status: EAGER
 
-_Dernière mise à jour : 2026-12-29 — Session 008 — CNV-21-4 : settings plugin `build.workspace` (0.0.57), catalogue `0.0.268`, compiles + validatePlugins VERTS (ktlint préexistant) ; rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`._
+_Dernière mise à jour : 2026-12-29 — Session 009 — CNV-21-4 pilote 2 convention `quality` (ABI dump + lockfiles + gates VERTS) ; rapport `.agents/sessions/009-cnv-21-4-quality-rollout.adoc`._
+_Dernière mise à jour (antérieure) : 2026-12-29 — Session 008 — CNV-21-4 : settings plugin `build.workspace` (0.0.57), catalogue `0.0.268`, compiles + validatePlugins VERTS (ktlint préexistant) ; rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 007 — CNV-21-2 : rollout conventions `0.0.56` (6 pins), bloc `cucumberTest` redondant supprimé_
 *Dernière mise à jour* : 2026-11-15 (Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` + correctif D5 + shim conventions `0.0.19`.)
 *Session terminée* : 007 — CNV-21-2 rollout conventions `0.0.56` ✅

@@ -35,3 +35,7 @@ VERTS (local = build, tests = CI).
 == Session 008 — CNV-21-4 rollout settings plugin build.workspace
 
 * Aucun test modifié.
+
+== Session 009 — CNV-21-4 pilote 2 convention quality
+
+* Explicit API + ABI dump ; ktlint préexistant corrigé (test + newlines).

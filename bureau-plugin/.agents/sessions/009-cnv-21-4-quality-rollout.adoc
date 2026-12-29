@@ -1,0 +1,22 @@
+= Session 009 — CNV-21-4 pilote 2 : convention `quality`
+:session: 009
+:date: 2026-12-29
+:type: adoption convention qualité (conventions 0.0.57)
+
+== Livré
+
+* Convention `education.cccp.build.quality` (0.0.57) appliquée :
+  `allWarningsAsErrors`, explicit API strict (`compileKotlin`), `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`.
+* Explicit API : `public interface BureauExtension`, `public val officeDir`,
+  `public class BureauPlugin`.
+* `api/bureau-plugin.api` généré (`updateKotlinAbi`) et commité.
+* `gradle.lockfile` + `settings-gradle.lockfile` générés (`--write-locks`).
+* Hygiène : 2 violations ktlint préexistantes corrigées (`BureauPluginTest.kt`,
+  newline fichiers main).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` /
+  `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS.
+* Aucun bump/publication/tag. Surface consommateur : **non**.

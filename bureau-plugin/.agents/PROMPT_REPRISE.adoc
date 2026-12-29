@@ -1,4 +1,15 @@
 = PROMPT_REPRISE — bureau-plugin
+== Session 009 — CNV-21-4 pilote 2 convention `quality` (2026-12-29)
+
+* Convention `quality` appliquée : explicit API (`public` Extension/Plugin +
+  `officeDir`), `allWarningsAsErrors`, `abiValidation`, dependency locking.
+* `api/bureau-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile`
+  générés ; ktlint préexistant corrigé (`BureauPluginTest.kt`, newlines main).
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` /
+  `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS. Aucun
+  bump/publication/tag ; surface consommateur non modifiée.
+  Rapport `.agents/sessions/009-cnv-21-4-quality-rollout.adoc`.
+
 == Session 008 — CNV-21-4 rollout settings plugin `build.workspace` (2026-12-29)
 
 * Conventions `0.0.57`, catalogue `0.0.268`, `workspaceConventions` (canal,

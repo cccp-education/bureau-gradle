@@ -14,3 +14,7 @@
 == Session 008 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 009 — CNV-21-4 pilote 2 convention quality
+
+* Convention quality + ABI dump + lockfiles ; gates statiques VERTS.

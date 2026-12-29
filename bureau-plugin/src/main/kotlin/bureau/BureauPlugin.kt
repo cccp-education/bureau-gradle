@@ -19,7 +19,7 @@ import org.gradle.api.Project
  * This is the OSS edition. The private edition (workspace-gradle)
  * implements FormationRuntimePort (LocalAdapter + CloudAdapter) for edster.cloud.
  */
-class BureauPlugin : Plugin<Project> {
+public class BureauPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         project.extensions.create("bureau", BureauExtension::class.java)
     }
