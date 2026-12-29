@@ -1,9 +1,19 @@
-= PROMPT_REPRISE — bureau-gradle — Session 004 (close) — GBL-014-5 / GBL-014-4
-:session: 004
-:date: 2026-11-15
+= PROMPT_REPRISE — bureau-gradle — Session 007 (close) — CNV-21-2
+:session: 007
+:date: 2026-12-29
 :etat: TERMINÉE
-:epic_actif: GBL-014 (canal dual) — rollout + correctif D5
-:epic_suivant: BUREAU-2 (CreateOffice task) — session 005
+:epic_actif: CNV-21-2 rollout conventions 0.0.56
+:epic_suivant: BUREAU-2 (CreateOffice task) — session 008
+
+== Session 007 terminée — CNV-21-2 rollout conventions 0.0.56
+
+* 6 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin).
+* Bloc redondant `cucumberTest` (`failOnNoDiscoveredTests = false`) supprimé.
+* `compileKotlin` + `validatePlugins` (plugin) et `help` (racine) VERTS.
+* Aucun bump (`0.0.1`), aucune publication, aucun tag ; surface consommateur
+  modifiée ? non.
+* Commit `6b254cc` ; rapport
+  `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
 
 == Session 004 terminée — canal conditionnel + réparation D5
 

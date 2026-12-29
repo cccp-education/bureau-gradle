@@ -1,9 +1,9 @@
 = PROMPT_REPRISE — bureau-plugin
-:session: 6
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. OK — S-005 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
+:session: 007
+:date: 2026-12-29
+:etat: OK — S-007 : rollout conventions 0.0.56 (6 pins), bloc cucumberTest redondant supprimé.
 :epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+:epic_suivant: BUREAU-2 (CreateOffice task) ; rien de bloquant côté publication.
 
 == Etat (S-005, 2026-11-30)
 
@@ -27,3 +27,13 @@ Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante su
 
 * Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
 * Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+
+== Session 007 — CNV-21-2 rollout conventions 0.0.56 (clôture)
+
+* 6 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin).
+* Bloc redondant `cucumberTest` (`failOnNoDiscoveredTests = false`) supprimé.
+* `compileKotlin` + `validatePlugins` (plugin) et `help` (racine) VERTS ;
+  aucun bump (`0.0.1`), aucune publication, aucun tag ; surface consommateur
+  modifiée ? non.
+* Commit `6b254cc` ; rapport
+  `bureau-gradle/bureau-plugin/.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.

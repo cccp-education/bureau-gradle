@@ -3,3 +3,10 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `bureau-gradle/bureau-plugin/.agents/sessions/006-conventions-adoption.adoc`.
+
+== Session 007 — 2026-12-29 — CNV-21-2 rollout conventions 0.0.56
+
+* 6 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin).
+* Bloc redondant `cucumberTest` (`failOnNoDiscoveredTests = false`) supprimé.
+* `compileKotlin` + `validatePlugins` + `help` VERTS ; aucun bump/publication/tag.
+* Commit `6b254cc`. Rapport `bureau-gradle/bureau-plugin/.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.

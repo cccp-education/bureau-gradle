@@ -1,0 +1,42 @@
+= Session 007 — CNV-21-2 : rollout conventions 0.0.56
+:session: 007
+:date: 2026-12-29
+:type: maintenance / adoption cross-borough
+:statut: TERMINÉE
+
+== Mission
+Clôture gouvernance du rollout CNV-21-2 pour `bureau-gradle` : alignement des
+pins `education.cccp.build.*` sur `0.0.56` et suppression du bloc redondant
+`cucumberTest` (`failOnNoDiscoveredTests = false`).
+
+== Chantier (commit `6b254cc`)
+
+[source]
+----
+6b254cc refactor(bureau): adopt conventions 0.0.56 and remove redundant cucumber task block (CNV-21, S-097)
+----
+
+* **6 pins conventions `0.0.32 → 0.0.56`** :
+** racine `build.gradle.kts` (1) — `education.cccp.build.cucumber`.
+** `bureau-plugin/build.gradle.kts` (5) — `gradle-plugin`, `publishing`,
+   `lint`, `functional-test`, `cucumber`.
+* **Bloc cucumber redondant supprimé** (`bureau-plugin/build.gradle.kts`) :
+  `tasks.withType<Test>().matching { it.name == "cucumberTest" }.configureEach { failOnNoDiscoveredTests = false }`.
+  La convention `0.0.56` porte désormais ce comportement ; le contournement
+  local n'est plus nécessaire.
+* Aucun code Kotlin modifié, aucun test modifié.
+
+== Gates
+
+* Plugin : `compileKotlin` + `validatePlugins` VERTS.
+* Racine : `help` VERT.
+* Local = Build, Tests = CI (aucune suite lancée en local).
+
+== Version / publication
+
+* **Aucun bump** (`bureau-plugin` reste `0.0.1`).
+* **Aucune publication**, aucun tag.
+* Surface consommateur modifiée ? **non**.
+
+== Suite
+Aucune action dédiée ; surveiller les prochains rollouts conventions.

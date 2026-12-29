@@ -1,10 +1,10 @@
 = INDEX.adoc — Roadmap & Statut EPICs — bureau-gradle
 :jbake-status: EAGER
 
-_Derniere mise a jour : 2026-11-15 — Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` (défaut `jitpack`) + correctif D5 (bloc `repositories` de projet supprimé, 2 `platform(BOM JitPack)` retirées) + shim conventions `0.0.19`_
-*Dernière mise à jour* : 2026-11-13 (Session 003 — CNV-17 : JitPack **canal unique** des artefacts publics ; shim `conventions-plugin:0.0.17`, BOM `0.0.136`, coordonnée `bureau-plugin:0.0.1`.)
-*Session terminée* : 004 — GBL-014-5 / GBL-014-4 / correctif D5 ✅
-*Session à venir* : 005 — BUREAU-2 CreateOffice task (scaffold office/ + git init).
+_Dernière mise à jour : 2026-12-29 — Session 007 — CNV-21-2 : rollout conventions `0.0.56` (6 pins), bloc `cucumberTest` redondant supprimé_
+*Dernière mise à jour* : 2026-11-15 (Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` + correctif D5 + shim conventions `0.0.19`.)
+*Session terminée* : 007 — CNV-21-2 rollout conventions `0.0.56` ✅
+*Session à venir* : 008 — BUREAU-2 CreateOffice task (scaffold office/ + git init).
 
 == Vision — Bureau de l'apprenant
 
@@ -86,3 +86,10 @@ déclenchée. Rapport `.agents/sessions/003-cnv-17-jitpack-channel.adoc`.
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
 
 _session terminee_ : 006 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `bureau-gradle/bureau-plugin/.agents/sessions/006-conventions-adoption.adoc`.
+
+== Session 007 (2026-12-29) — CNV-21-2 rollout conventions 0.0.56
+
+Pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin) ; bloc
+`cucumberTest` `failOnNoDiscoveredTests = false` supprimé. Commit `6b254cc`.
+Aucun bump, aucune publication, surface consommateur modifiée ? non.
+Rapport `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.

@@ -7,6 +7,7 @@
 | # | Date | Focus | Tests | Build
 | 001 | 2026-08-13 | BUREAU-1 bootstrap borough Saint-Denis (23 fichiers, 1 test PASS, push github.com/cccp-education/bureau-gradle.git) | 1/1 PASS | BUILD SUCCESSFUL
 | 004 | 2026-11-15 | GBL-014-5 / GBL-014-4 / correctif D5 (settings conditionnels `-Pchannel`, bloc `repositories` de projet supprimé, 2 `platform(BOM JitPack)` retirées, shim `0.0.19`) | n/a | n/a (local = build, non lancé)
+| 007 | 2026-12-29 | CNV-21-2 rollout conventions `0.0.56` (6 pins, bloc cucumberTest redondant supprimé) | n/a | compileKotlin + validatePlugins + help VERTS
 |===
 
 == Session 002 — JitPack mirror (CNV-16) — 2026-11-09
@@ -52,3 +53,13 @@ retirées — versions portées par le catalogue local. Shim conventions repoinn
 == Session 388 — maintenance transverse (2026-12-12)
 
 Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres alignées sur le BOM 0.0.183 (jackson 2.21.2, cucumber 7.34.3, junit-platform 1.14.3, testcontainers 1.21.4, logback 1.5.32, mockito 5.23/6.2.3, assertj 3.27.7, docker-java 3.7.0, jgit 7.8, rdbc-pool 1.0.2, xz 1.12, asciidoctorj-diagram 3.2.1/1.2026.2). Changements build-only.
+
+'''
+
+== Session 007 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
+
+* 6 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin).
+* Bloc `cucumberTest` `failOnNoDiscoveredTests = false` supprimé (redondant).
+* `compileKotlin` + `validatePlugins` (plugin) et `help` (racine) VERTS ;
+  aucun bump, aucune publication, aucun tag ; surface consommateur ? non.
+* Commit `6b254cc`. Rapport `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
