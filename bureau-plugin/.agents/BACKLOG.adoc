@@ -83,3 +83,13 @@ _Constat mesurÃ© sur disque._
 
 * [x] Adoption convention CNV-19 (pins `0.0.25`) — S-006.
 * [x] Rollout conventions `0.0.56` (6 pins `0.0.32 → 0.0.56`, bloc `cucumberTest` redondant supprimé) — S-007 / CNV-21-2, commit `6b254cc` ; aucun bump/publication, surface consommateur ? non. Rapport `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== ✅ CNV-25 — Central Portal / nmcp centralisé (TERMINÉ session 010 — 2026-12-30)
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61`.
+* `gradle.lockfile` : `workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`.
+* Gates locales VERTS (compiles ×3, ktlintCheck, validatePlugins, checkKotlinAbi,
+  `verifyCentralPortalCentralized`) ; pas de workflow CI dans le dépôt ; aucun
+  bump/publication/tag ; surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`.
