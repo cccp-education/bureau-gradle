@@ -23,3 +23,9 @@
 
 * Retrait plugin nmcp/`globalProps`/`nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`).
 * Gates locales VERTS + `verifyCentralPortalCentralized` ; pas de workflow CI dans le dépôt ; aucun bump/publication/tag ; surface consommateur **non** modifiée. Rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`.
+
+== Session 011 — 2026-12-31 — BUREAU-2 CreateOffice task
+
+* Tâche `createOffice` (groupe `bureau`, `--office-dir`/`--dry-run`/`--init-git`) + domaine pur (`OfficePlanner`/`OfficeApplier`/`OfficePathGuard`/`OfficeTemplate`/`OfficeGit`) ; scaffold `articles/`, `formations/`, `specs/`, `assets/`, `README.adoc`, `metadata.json` déterministe (pivot EPIC K), `git init` local idempotent.
+* Idempotence non destructive, conflit non écrasé, dry-run ; 6 tests ajoutés (7/7 PASS) ; `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; ABI régénéré.
+* Aucun bump/publication/tag ; surface consommateur **oui**. Rapport `.agents/sessions/011-bureau-2-create-office.adoc`.

@@ -21,6 +21,30 @@ import org.gradle.api.Project
  */
 public class BureauPlugin : Plugin<Project> {
     override fun apply(project: Project) {
-        project.extensions.create("bureau", BureauExtension::class.java)
+        val extension = project.extensions.create("bureau", BureauExtension::class.java)
+        extension.officeDir.convention(
+            project.providers.gradleProperty("bureauOfficeDir").orElse("office"),
+        )
+        extension.dryRun.convention(
+            project.providers
+                .gradleProperty("bureauDryRun")
+                .map { value -> value.toBooleanStrictOrNull() ?: false }
+                .orElse(false),
+        )
+        extension.initGit.convention(
+            project.providers
+                .gradleProperty("bureauInitGit")
+                .map { value -> value.toBooleanStrictOrNull() ?: true }
+                .orElse(true),
+        )
+
+        project.tasks.register("createOffice", CreateOfficeTask::class.java) { task ->
+            task.description = "Scaffolds the learner office/ directory: articles, formations, specs, assets, metadata.json and git repo"
+            task.group = "bureau"
+            task.officeDir.set(extension.officeDir)
+            task.projectDirPath.set(project.layout.projectDirectory.asFile.absolutePath)
+            task.dryRun.set(extension.dryRun)
+            task.initGit.set(extension.initGit)
+        }
     }
 }

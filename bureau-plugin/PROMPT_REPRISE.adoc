@@ -1,47 +1,36 @@
-= PROMPT_REPRISE — bureau-gradle — Session 007 (close) — CNV-21-2
-:session: 007
-:date: 2026-12-29
-:etat: TERMINÉE
-:epic_actif: CNV-21-2 rollout conventions 0.0.56
-:epic_suivant: BUREAU-2 (CreateOffice task) — session 008
+= PROMPT_REPRISE — bureau-gradle — Session 011 (close) — BUREAU-2 CreateOffice task
+:session: 011
+:date: 2026-12-31
+:etat: ✅ TERMINÉE
+:epic_actif: BUREAU-2 CreateOffice task — TERMINÉ (S-011)
+:epic_suivant: BUREAU-3 (PullMaterial task) — session 012
 
-== Session 007 terminée — CNV-21-2 rollout conventions 0.0.56
+== Session 011 terminée — BUREAU-2 CreateOffice task
 
-* 6 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin).
-* Bloc redondant `cucumberTest` (`failOnNoDiscoveredTests = false`) supprimé.
-* `compileKotlin` + `validatePlugins` (plugin) et `help` (racine) VERTS.
-* Aucun bump (`0.0.1`), aucune publication, aucun tag ; surface consommateur
-  modifiée ? non.
-* Commit `6b254cc` ; rapport
-  `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+* Tâche Gradle `createOffice` (groupe `bureau`) avec options `--office-dir`,
+  `--dry-run`, `--init-git` ; extension `BureauExtension` étendue (`officeDir`,
+  `dryRun`, `initGit`).
+* Domaine pur : `OfficePlanner`, `OfficeApplier`, `OfficePathGuard`,
+  `OfficeTemplate`, `OfficeGit` — idempotence non destructive, conflit non
+  écrasé, dry-run, garde de chemins (refus hors racine projet / traversée).
+* Scaffold `articles/`, `formations/`, `specs/`, `assets/`, `README.adoc`,
+  `metadata.json` déterministe (pivot EPIC K, sans timestamp par défaut,
+  `generatedAt` injectable), `git init` local idempotent.
+* Tests : 6 ajoutés (`CreateOfficeTest`, `@TempDir`) → 7/7 PASS.
+* Gates : `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; ABI
+  `api/bureau-plugin.api` régénéré.
+* Aucun bump (`0.0.1`), aucune publication, aucun tag, aucun commit/push ;
+  surface consommateur modifiée ? **oui** (candidat train à décider pilote).
+* Rapport : `.agents/sessions/011-bureau-2-create-office.adoc`.
 
-== Session 004 terminée — canal conditionnel + réparation D5
+== Prochaine mission (session 012) — BUREAU-3 PullMaterial task
 
-* `settings.gradle.kts` (racine **et** `bureau-plugin/`) : repository JitPack et
-  shim `useModule` (`education.cccp.build.*`) déclarés **seulement** si
-  `-Pchannel=jitpack` (défaut) ; `dependencyResolutionManagement` JitPack idem.
-* Correctif **D5** (`bureau-plugin/build.gradle.kts`) : bloc `repositories {}`
-  de projet **supprimé** (il supplantait le DRM des settings) et les **2**
-  `platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136")`
-  retirées — un BOM JitPack n'est jamais importé via `platform(...)` ; les
-  versions viennent du catalogue local `gradle/libs.versions.toml`.
-* Shim conventions repoinné `0.0.19`.
-* Aucun code Kotlin, aucun test, aucune publication, aucun secret.
-* Rapport : `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
+Implémenter la tâche `pullMaterial` (MaterialUpdateContract + git pull/fetch &&
+checkout tag) dans `bureau-plugin/`, en s'appuyant sur le `office/` créé par
+`createOffice` et sans réseau dans les tests (fakes / repo local jetable).
 
-== Prochaine mission (session 005) — BUREAU-2 CreateOffice task
-
-Implémenter la tâche `createOffice` dans `bureau-plugin/`.
-
-. Tâche Gradle `createOffice` (groupe `bureau`)
-. Scaffold `office/` : `articles/`, `formations/`, `specs/`, `assets/` +
-   `metadata.json`
-. `git init` du repo `office/`
-. Baby-step TDD : ~4 unit tests
-. Publier dans mavenLocal + dogfooder depuis la racine consommateur
-
-*Voir* : `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc` (racine workspace) § EPIC BUREAU
-US BUREAU-2.
+* Voir `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc` § EPIC BUREAU US BUREAU-3 et
+  `VISION_FORMATION_INTERACTIVE.adoc` (MaterialUpdateContract figé).
 
 == Rappels
 
@@ -49,6 +38,6 @@ US BUREAU-2.
 - 3 rôles : créer office, créer items via outils OSS, consommer formation
 - Open core : bureau-gradle (OSS) + workspace-gradle (privé, runtime agentique)
 - LLM via codebase N1 (LlmBuildService) — pas de réinvention
-- Publication : canal **dual** `-Pchannel` (défaut `jitpack`) ; un tag = un commit
+- Publication : canal **dual** `-Pchannel` ; un tag = un commit
 - Pattern article 0124 : Plugin Indépendant + Racine Consommateur
 - Local = Build, Tests = CI ; zéro secret commité

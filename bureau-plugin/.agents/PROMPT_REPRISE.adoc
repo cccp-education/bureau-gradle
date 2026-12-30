@@ -1,7 +1,32 @@
 = PROMPT_REPRISE — bureau-plugin
-:session: 010
-:date: 2026-12-30
-:etat: ✅ S-010 — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61) ; gates locales VERTS ; aucun bump/publication (pas de workflow CI dans le dépôt).
+:session: 011
+:date: 2026-12-31
+:etat: ✅ S-011 — BUREAU-2 CreateOffice task : tâche `createOffice`, domaine pur, `metadata.json` déterministe, `git init` local ; 7/7 tests PASS, gates VERTS ; aucun bump/publication ; surface consommateur oui.
+:epic_actif: BUREAU-2 CreateOffice task — ✅ TERMINÉ (S-011)
+:epic_suivant: BUREAU-3 (PullMaterial task) — session 012
+
+== Session 011 — BUREAU-2 CreateOffice task (2026-12-31)
+
+* Tâche Gradle `createOffice` (groupe `bureau`, options `--office-dir`,
+  `--dry-run`, `--init-git`) + extension étendue (`officeDir`, `dryRun`, `initGit`).
+* Domaine pur : `OfficePlanner`, `OfficeApplier`, `OfficePathGuard`,
+  `OfficeTemplate`, `OfficeGit` — idempotence non destructive, conflit non
+  écrasé, dry-run, garde de chemins.
+* Scaffold `articles/`, `formations/`, `specs/`, `assets/`, `README.adoc`,
+  `metadata.json` déterministe (pivot EPIC K, sans timestamp par défaut,
+  `generatedAt` injectable), `git init` local idempotent.
+* Tests : 6 ajoutés (`CreateOfficeTest`, `@TempDir`) → 7/7 PASS.
+* Gates : `test`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS
+  (`api/bureau-plugin.api` régénéré).
+* Aucun bump/publication/tag/commit ; surface consommateur modifiée ? **oui**
+  (candidat train à décider pilote).
+* Rapport : `.agents/sessions/011-bureau-2-create-office.adoc`.
+
+== Prochaine mission (session 012) — BUREAU-3 PullMaterial task
+
+Implémenter `pullMaterial` (`MaterialUpdateContract` + `git fetch && checkout`
+tag) sur l'`office/` créé par `createOffice`, tests fakes / repo local jetable,
+zéro réseau.
 
 == Session 010 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
 
@@ -41,7 +66,7 @@
 :date: 2026-12-29
 :etat: OK — S-007 : rollout conventions 0.0.56 (6 pins), bloc cucumberTest redondant supprimé.
 :epic_actif: aucun (publication/maintenance)
-:epic_suivant: BUREAU-2 (CreateOffice task) ; rien de bloquant côté publication.
+:epic_suivant: BUREAU-3 (PullMaterial task) — session 012 (BUREAU-2 ✅ S-011).
 
 == Etat (S-005, 2026-11-30)
 

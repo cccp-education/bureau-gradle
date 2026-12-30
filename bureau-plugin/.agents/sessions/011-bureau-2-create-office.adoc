@@ -1,0 +1,80 @@
+= Session 011 — BUREAU-2 CreateOffice task
+
+:session: 011
+:date: 2026-12-31
+:statut: ✅ TERMINÉE
+:us: BUREAU-2
+
+== Mission
+
+Implémenter la tâche Gradle `createOffice` (groupe `bureau`) dans
+`bureau-plugin` : scaffold d'un `office/` conforme (`articles/`,
+`formations/`, `specs/`, `assets/`, `README.adoc`, `metadata.json`), domaine
+pur de planification/application, `git init` local, option de chemin et
+dry-run.
+
+== Livré
+
+* Domaine pur `bureau` :
+  * `OfficeModel.kt` — `OfficeEntry`, `OfficePlan`, `OfficeResult`,
+    `OfficeActionStatus` (`CREATE`/`SKIP`/`CONFLICT`).
+  * `OfficeTemplate.kt` — répertoires `articles/`, `formations/`, `specs/`,
+    `assets/` + `.gitkeep`, `README.adoc`, `metadata.json` déterministe
+    (pivot EPIC K : `source`, `type`, `format`, `version`, `model`,
+    `dependencies` ; `generatedAt` optionnel injectable, absent par défaut).
+  * `OfficePathGuard.kt` — garde de chemins : `officeDir` confiné à la racine
+    du projet, entrées relatives sans traversée ni symlink hors racine.
+  * `OfficePlanner.kt` — plan non destructif : création, skip idempotent,
+    conflit non écrasé (fichier différent, type incompatible, symlink).
+  * `OfficeApplier.kt` + `OfficeScaffolder` — application du plan, dry-run
+    sans écriture, `git init` via `OfficeGit`.
+  * `OfficeGit.kt` — `git init --quiet` local, idempotent (`.git` existant
+    conservé, signalé `gitSkipped`).
+* Tâche Gradle `CreateOfficeTask` (`createOffice`, groupe `bureau`) avec
+  options `--office-dir`, `--dry-run`, `--init-git` ; extension `BureauExtension`
+  étendue (`officeDir`, `dryRun`, `initGit`) avec conventions
+  (`bureauOfficeDir`/`bureauDryRun`/`bureauInitGit`, défauts `office`/`false`/`true`).
+* ABI `api/bureau-plugin.api` régénéré (`updateKotlinAbi`).
+
+== Tests
+
+6 nouveaux tests unitaires fakes (`CreateOfficeTest`, `@TempDir`, zéro réseau,
+git local jetable) :
+
+. création complète (4 répertoires, `README.adoc`, `metadata.json`, `.git`)
+. idempotence non destructive (2e run : 0 créé, skip, `.git` conservé)
+. dry-run (aucune écriture, aucun `.git`, plan annoncé)
+. garde de chemins (hors racine projet, traversée `..`, chemin absolu)
+. conflit non écrasé (`metadata.json` personnalisé préservé)
+. `metadata.json` déterministe (pivot EPIC K, sans timestamp par défaut,
+   `generatedAt` injectable)
+
+Total suite : 7 tests (1 existant `BureauPluginTest` + 6).
+
+== Commandes et résultats
+
+* `./gradlew test --offline --console=plain --no-daemon` → BUILD SUCCESSFUL,
+  7/7 PASSED.
+* `./gradlew ktlintFormat` → BUILD SUCCESSFUL.
+* `./gradlew updateKotlinAbi` → BUILD SUCCESSFUL.
+* `./gradlew checkKotlinAbi ktlintCheck validatePlugins --offline --console=plain --no-daemon`
+  → BUILD SUCCESSFUL.
+
+== Décisions
+
+* `metadata.json` sans timestamp par défaut (déterminisme byte-à-byte) ;
+  `generatedAt` reste injectable via `OfficeTemplate.metadataJson`.
+* Conflits signalés en warning par la tâche, jamais écrasés (patron
+  `ScaffoldWorkspaceTask`).
+* Le garde refuse tout `officeDir` hors de la racine du projet (chemin relatif
+  ou absolu confiné).
+* `git init` via `ProcessBuilder`, local uniquement, zéro réseau.
+
+== Contraintes respectées
+
+* Aucun bump de version (`0.0.1`), aucune publication distante/Sonatype/Portal/tag/train.
+* Aucun commit/push (changements laissés dans l'arbre).
+* Zéro secret, zéro Python ; code/identifiants/messages en anglais, gouvernance en français.
+* Surface consommateur modifiée ? **oui** (nouvelle tâche `createOffice` +
+  properties `dryRun`/`initGit` dans `BureauExtension`) → candidat train à
+  décider par le pilote (aucun bump exécuté).

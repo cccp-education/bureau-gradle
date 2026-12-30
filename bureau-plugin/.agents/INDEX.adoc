@@ -1,13 +1,14 @@
 = INDEX.adoc — Roadmap & Statut EPICs — bureau-gradle
 :jbake-status: EAGER
 
-_Dernière mise à jour : 2026-12-30 — Session 010 — CNV-25 : Central Portal / nmcp centralisé (conventions `0.0.61`) : `settings.gradle.kts` sans plugin nmcp/`globalProps`/`nmcpSettings`, bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`) ; gates locales VERTS + `verifyCentralPortalCentralized` ; pas de workflow CI dans le dépôt ; aucun bump/publication/tag ; surface consommateur **non** modifiée ; rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`._
+_Dernière mise à jour : 2026-12-31 — Session 011 — BUREAU-2 `createOffice` ✅ : tâche Gradle (groupe `bureau`) + domaine pur `OfficePlanner`/`OfficeApplier`/`OfficePathGuard`/`OfficeTemplate` + `metadata.json` déterministe + `git init` local idempotent ; 6 nouveaux tests (7/7 PASS) ; `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur **oui** (tâche + `dryRun`/`initGit`) ; rapport `.agents/sessions/011-bureau-2-create-office.adoc`._
+_Dernière mise à jour (antérieure) : 2026-12-30 — Session 010 — CNV-25 : Central Portal / nmcp centralisé (conventions `0.0.61`) : `settings.gradle.kts` sans plugin nmcp/`globalProps`/`nmcpSettings`, bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`) ; gates locales VERTS + `verifyCentralPortalCentralized` ; pas de workflow CI dans le dépôt ; aucun bump/publication/tag ; surface consommateur **non** modifiée ; rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 009 — CNV-21-4 pilote 2 convention `quality` (ABI dump + lockfiles + gates VERTS) ; rapport `.agents/sessions/009-cnv-21-4-quality-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 008 — CNV-21-4 : settings plugin `build.workspace` (0.0.57), catalogue `0.0.268`, compiles + validatePlugins VERTS (ktlint préexistant) ; rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 007 — CNV-21-2 : rollout conventions `0.0.56` (6 pins), bloc `cucumberTest` redondant supprimé_
 *Dernière mise à jour* : 2026-11-15 (Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` + correctif D5 + shim conventions `0.0.19`.)
-*Session terminée* : 007 — CNV-21-2 rollout conventions `0.0.56` ✅
-*Session à venir* : 008 — BUREAU-2 CreateOffice task (scaffold office/ + git init).
+*Session terminée* : 011 — BUREAU-2 CreateOffice task ✅
+*Session à venir* : 012 — BUREAU-3 PullMaterial task (MaterialUpdateContract + git pull).
 
 == Vision — Bureau de l'apprenant
 
@@ -33,7 +34,7 @@ agentique FormationRuntimePort pour edster.cloud).
 | US | Description | Pts | Statut
 | BUREAU-0 | *Cadrage EPIC* — audit pilot-plugin, classification OSS/privé, découpage US | 1 | ✅ TERMINÉ (S-010)
 | BUREAU-1 | *Bootstrap borough* — `foundry/public/bureau-gradle/` créé. Gouvernance + build + wrapper | 2 | ✅ TERMINÉ (S-001)
-| BUREAU-2 | *CreateOffice task* — scaffold `office/` + `git init` | 2 | 🔴 À FAIRE
+| BUREAU-2 | *CreateOffice task* — scaffold `office/` + `git init` | 2 | ✅ TERMINÉ (S-011)
 | BUREAU-3 | *PullMaterial task* — MaterialUpdateContract + git pull | 2 | 🔴 À FAIRE
 | BUREAU-4 | *Tool aggregation* — BureauExtension + includeBuild OSS plugins | 3 | 🔴 À FAIRE
 | BUREAU-5 | *Diagnostics extraction* — 5 tâches utilitaires depuis workspace-gradle | 2 | 🔴 À FAIRE
@@ -41,7 +42,7 @@ agentique FormationRuntimePort pour edster.cloud).
 | BUREAU-7 | *Publication Maven Central / Plugin Portal* | 2 | 🔴 À FAIRE
 |===
 
-_Total_ : 8 US, ~16 pts. _Statut_ : 1/8 US (cadrage) + 1 en cours.
+_Total_ : 8 US, ~16 pts. _Statut_ : BUREAU-0/1/2/7 terminés, BUREAU-3→6 + BUREAU-8 à faire.
 
 == Structure du projet
 
@@ -69,6 +70,7 @@ bureau-gradle/
 |===
 | Session | Date | Focus
 | 001 | 2026-08-13 | BUREAU-1 bootstrap borough Saint-Denis (23 fichiers, 1 test PASS, push github.com/cccp-education/bureau-gradle.git)
+| 011 | 2026-12-31 | BUREAU-2 CreateOffice task (scaffold `office/`, `metadata.json`, `git init` local, 6 tests)
 |===
 
 == Session 002 — JitPack mirror (CNV-16)
@@ -96,3 +98,15 @@ Pins `education.cccp.build.*` `0.0.32 → 0.0.56` (1 racine + 5 plugin) ; bloc
 `cucumberTest` `failOnNoDiscoveredTests = false` supprimé. Commit `6b254cc`.
 Aucun bump, aucune publication, surface consommateur modifiée ? non.
 Rapport `.agents/sessions/007-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== Session 011 (2026-12-31) — BUREAU-2 CreateOffice task
+
+Domaine pur (`OfficePlanner`/`OfficeApplier`/`OfficePathGuard`/`OfficeTemplate`/
+`OfficeGit`) + tâche `createOffice` (groupe `bureau`, options `--office-dir`,
+`--dry-run`, `--init-git`) ; extension étendue (`officeDir`, `dryRun`, `initGit`).
+Scaffold `articles/`, `formations/`, `specs/`, `assets/`, `README.adoc`,
+`metadata.json` déterministe (pivot EPIC K, sans timestamp par défaut), `git init`
+local idempotent. Idempotence non destructive, conflit non écrasé, dry-run.
+6 tests ajoutés (7/7 PASS), `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+VERTS. Aucun bump/publication/tag ; surface consommateur modifiée ? **oui**.
+Rapport `.agents/sessions/011-bureau-2-create-office.adoc`.

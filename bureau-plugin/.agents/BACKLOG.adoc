@@ -8,7 +8,7 @@
 | US | Description | Pts | Statut
 | BUREAU-0 | Cadrage EPIC | 1 | â TERMINÃ (S-010)
 | BUREAU-1 | Bootstrap borough | 2 | â TERMINÃ (S-001)
-| BUREAU-2 | CreateOffice task | 2 | ð´ Ã FAIRE
+| BUREAU-2 | CreateOffice task | 2 | â TERMINÃ (S-011)
 | BUREAU-3 | PullMaterial task | 2 | ð´ Ã FAIRE
 | BUREAU-4 | Tool aggregation | 3 | ð´ Ã FAIRE
 | BUREAU-5 | Diagnostics extraction | 2 | ð´ Ã FAIRE
@@ -39,6 +39,22 @@ _Constat mesurÃ© sur disque._
 | Ãtendre le contrat de matÃ©riel (`MaterialUpdateContract`) pour inclure le type de livrable et le rapport d'accessibilitÃ© ; refuser un livrable dÃ©clarÃ© accessible sans rapport.
 |===
 
+== â BUREAU-2 â CreateOffice task (TERMINÃ session 011 â 2026-12-31)
+
+* TÃ¢che Gradle `createOffice` (groupe `bureau`) + options `--office-dir`,
+  `--dry-run`, `--init-git` ; extension `BureauExtension` (`officeDir`, `dryRun`,
+  `initGit`).
+* Domaine pur : `OfficePlanner`, `OfficeApplier`, `OfficePathGuard` (refus hors
+  racine projet / traversÃ©e / symlink), `OfficeTemplate`, `OfficeGit`.
+* Scaffold : `articles/`, `formations/`, `specs/`, `assets/` (+ `.gitkeep`),
+  `README.adoc`, `metadata.json` dÃ©terministe (pivot EPIC K, `format` + `version`,
+  sans timestamp par dÃ©faut â `generatedAt` injectable), `git init` local idempotent.
+* Idempotence non destructive, conflit non Ã©crasÃ© (warning), dry-run sans Ã©criture.
+* 6 tests ajoutÃ©s (`CreateOfficeTest`, `@TempDir`) â 7/7 PASS ; `ktlintCheck` +
+  `validatePlugins` + `checkKotlinAbi` VERTS ; ABI `api/bureau-plugin.api` rÃ©gÃ©nÃ©rÃ©.
+* Aucun bump/publication/tag ; surface consommateur modifiÃ©e ? **oui**.
+* Rapport `.agents/sessions/011-bureau-2-create-office.adoc`.
+
 == Renforcement BUREAU-2/BUREAU-3
 
 * `BUREAU-2` (createOffice) : devient prÃ©requis de l'assemblage de la boÃ®te (structure `office/`
@@ -50,8 +66,8 @@ _Constat mesurÃ© sur disque._
 
 == Ordre d'exÃ©cution
 
-. BUREAU-1 (bootstrap) â EN COURS
-. BUREAU-2 (createOffice)
+. BUREAU-1 (bootstrap) â TERMINÃ (S-001)
+. BUREAU-2 (createOffice) â TERMINÃ (S-011)
 . BUREAU-3 (pullMaterial)
 . BUREAU-5 (diagnostics, peut se faire en parallÃ¨le de US-2/3)
 . BUREAU-4 (tool aggregation, le plus complexe)
@@ -93,3 +109,5 @@ _Constat mesurÃ© sur disque._
   `verifyCentralPortalCentralized`) ; pas de workflow CI dans le dépôt ; aucun
   bump/publication/tag ; surface consommateur **non** modifiée.
 * Rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`.
+
+* [x] BUREAU-2 â CreateOffice task (tÃ¢che `createOffice`, domaine pur, `metadata.json`, `git init` local, 6 tests) â S-011. Aucun bump/publication, surface consommateur modifiÃ©e ? oui. Rapport `.agents/sessions/011-bureau-2-create-office.adoc`.

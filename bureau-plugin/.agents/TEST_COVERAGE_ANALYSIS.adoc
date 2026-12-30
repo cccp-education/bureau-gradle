@@ -14,7 +14,7 @@
 |===
 | US | Unit | Functional | Cucumber | Statut
 | BUREAU-1 | 1 | 0 | 0 | ✅
-| BUREAU-2 | 0 | 0 | 0 | À FAIRE
+| BUREAU-2 | 6 | 0 | 0 | ✅
 | BUREAU-3 | 0 | 0 | 0 | À FAIRE
 | BUREAU-4 | 0 | 0 | 0 | À FAIRE
 | BUREAU-5 | 0 | 0 | 0 | À FAIRE
@@ -39,3 +39,13 @@ VERTS (local = build, tests = CI).
 == Session 009 — CNV-21-4 pilote 2 convention quality
 
 * Explicit API + ABI dump ; ktlint préexistant corrigé (test + newlines).
+
+== Session 011 (2026-12-31) — BUREAU-2 CreateOffice task
+
+* 6 unit tests ajoutés (`CreateOfficeTest`, `@TempDir`, git local jetable, zéro
+  réseau) : création complète, idempotence non destructive, dry-run, garde de
+  chemins, conflit non écrasé, `metadata.json` déterministe.
+* Suite complète : 7 unit tests (1 `BureauPluginTest` + 6) → 7/7 PASS.
+* 0 functional, 0 cucumber ajoutés.
+* Preuve locale : `./gradlew test --offline --console=plain --no-daemon` BUILD
+  SUCCESSFUL ; `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS.
