@@ -1,14 +1,10 @@
 plugins {
     id("com.gradle.plugin-publish") version libs.versions.plugin.publish
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.functional-test")
     id("education.cccp.build.cucumber")
-    id("education.cccp.build.quality")
-    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
-    // source tree (see `settings.gradle.kts` source substitution).
-    id("education.cccp.build.hygiene")
 }
 
 // CNV-HYG-3 — `bureau-plugin/` is the Gradle build directory while the git
