@@ -1,43 +1,25 @@
-= PROMPT_REPRISE — bureau-gradle — Session 011 (close) — BUREAU-2 CreateOffice task
-:session: 011
+= PROMPT_REPRISE — bureau-gradle (résumé)
+:session: 013
 :date: 2026-12-31
-:etat: ✅ TERMINÉE
-:epic_actif: BUREAU-2 CreateOffice task — TERMINÉ (S-011)
-:epic_suivant: BUREAU-3 (PullMaterial task) — session 012
+:etat: ✅ S-013 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 ; locks rafraîchis ; gardes VERTES ; compiles VERTS ; dépôt sans CI (gates locales) ; aucun bump/publication/tag
+:epic_suivant: BUREAU-3 (PullMaterial task) — session 014
 
-== Session 011 terminée — BUREAU-2 CreateOffice task
+Ce fichier est un **pointeur**. Document opératoire :
+**`.agents/PROMPT_REPRISE.adoc`** (session 013, mis à jour à chaque clôture).
 
-* Tâche Gradle `createOffice` (groupe `bureau`) avec options `--office-dir`,
-  `--dry-run`, `--init-git` ; extension `BureauExtension` étendue (`officeDir`,
-  `dryRun`, `initGit`).
-* Domaine pur : `OfficePlanner`, `OfficeApplier`, `OfficePathGuard`,
-  `OfficeTemplate`, `OfficeGit` — idempotence non destructive, conflit non
-  écrasé, dry-run, garde de chemins (refus hors racine projet / traversée).
-* Scaffold `articles/`, `formations/`, `specs/`, `assets/`, `README.adoc`,
-  `metadata.json` déterministe (pivot EPIC K, sans timestamp par défaut,
-  `generatedAt` injectable), `git init` local idempotent.
-* Tests : 6 ajoutés (`CreateOfficeTest`, `@TempDir`) → 7/7 PASS.
-* Gates : `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; ABI
-  `api/bureau-plugin.api` régénéré.
-* Aucun bump (`0.0.1`), aucune publication, aucun tag, aucun commit/push ;
-  surface consommateur modifiée ? **oui** (candidat train à décider pilote).
-* Rapport : `.agents/sessions/011-bureau-2-create-office.adoc`.
+== Résumé S-013
 
-== Prochaine mission (session 012) — BUREAU-3 PullMaterial task
+* `bureau-plugin/settings.gradle.kts` : settings plugin
+  `education.cccp.build.workspace` `0.0.61 → 0.0.62` ; `catalogVersion`
+  `0.0.279 → 0.0.281`.
+* `bureau-plugin/gradle.lockfile` rafraîchi (`workspace-bom`
+  `0.0.279 → 0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`),
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ;
+  `compileKotlin compileTestKotlin` VERTS ; dépôt sans workflow CI.
+* Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/013-rollout-bom-0.0.281.adoc`.
 
-Implémenter la tâche `pullMaterial` (MaterialUpdateContract + git pull/fetch &&
-checkout tag) dans `bureau-plugin/`, en s'appuyant sur le `office/` créé par
-`createOffice` et sans réseau dans les tests (fakes / repo local jetable).
+== Prochaine session (014)
 
-* Voir `CADRAGE_EPIC_RUNTIME_AGENTIQUE.adoc` § EPIC BUREAU US BUREAU-3 et
-  `VISION_FORMATION_INTERACTIVE.adoc` (MaterialUpdateContract figé).
-
-== Rappels
-
-- bureau-gradle = point d'entrée CLI/Docker apprenant (OSS, cccp-education)
-- 3 rôles : créer office, créer items via outils OSS, consommer formation
-- Open core : bureau-gradle (OSS) + workspace-gradle (privé, runtime agentique)
-- LLM via codebase N1 (LlmBuildService) — pas de réinvention
-- Publication : canal **dual** `-Pchannel` ; un tag = un commit
-- Pattern article 0124 : Plugin Indépendant + Racine Consommateur
-- Local = Build, Tests = CI ; zéro secret commité
+**BUREAU-3** — PullMaterial task (MaterialUpdateContract + git pull).

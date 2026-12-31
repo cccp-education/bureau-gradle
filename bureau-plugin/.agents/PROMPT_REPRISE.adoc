@@ -1,9 +1,16 @@
 = PROMPT_REPRISE — bureau-plugin
-:session: 012
+:session: 013
 :date: 2026-12-31
-:etat: ✅ S-012 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` adoptée par substitution source (`includeBuild` conditionnel, `CHANGELOG.md` racine), gardes `verifyActionsPinned`/`verifyChangelogEntry`/`verifyEvals` VERTES ; aucun bump/publication/tag ; surface consommateur non.
-:epic_actif: CNV-HYG-3 rollout ✅ S-012 ; BUREAU-2 ✅ S-011
-:epic_suivant: BUREAU-3 (PullMaterial task) — session 013
+:etat: ✅ S-013 — Rollout catalogue/BOM workspace 0.0.281 + settings plugin 0.0.62 ; locks rafraîchis ; gardes `verifyWorkspaceBomPin` (expected 0.281), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; compiles VERTS ; dépôt sans CI (gates locales) ; aucun bump/publication/tag
+:epic_actif: Rollout BOM 0.0.281 ✅ S-013 ; CNV-HYG-3 rollout ✅ S-012 ; BUREAU-2 ✅ S-011
+:epic_suivant: BUREAU-3 (PullMaterial task) — session 014
+
+== Session 013 — Rollout BOM 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `bureau-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* `bureau-plugin/gradle.lockfile` rafraîchi (`workspace-bom` `0.0.279 → 0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; dépôt sans workflow CI (gates locales uniquement).
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/013-rollout-bom-0.0.281.adoc`.
 
 == Session 012 — CNV-HYG-3 rollout (2026-12-31)
 

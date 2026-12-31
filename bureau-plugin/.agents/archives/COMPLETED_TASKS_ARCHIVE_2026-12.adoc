@@ -36,3 +36,10 @@
 * `CHANGELOG.md` racine créé ; `.gitignore` `.deps/`.
 * Gates locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 0 file(s)`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
 * Rapport `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.
+
+== Session 013 — 2026-12-31 — Rollout BOM 0.0.281 + settings plugin 0.0.62
+
+* `bureau-plugin/settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* `bureau-plugin/gradle.lockfile` rafraîchi (`workspace-bom` `0.0.279 → 0.0.281`) ; `CHANGELOG.md` mis à jour.
+* Gardes `verifyWorkspaceBomPin` (`expected '0.0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTES ; `compileKotlin compileTestKotlin` VERTS ; dépôt sans CI (gates locales uniquement).
+* Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/013-rollout-bom-0.0.281.adoc`.
