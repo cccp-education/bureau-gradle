@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     id("com.gradle.plugin-publish") version libs.versions.plugin.publish
     // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
@@ -27,7 +29,17 @@ hygieneConventions {
 group = "education.cccp"
 version = "0.0.1"
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     implementation(libs.kotlin.gradle.plugin)
 }
 
