@@ -9,6 +9,7 @@
 | 004 | 2026-11-15 | GBL-014-5 / GBL-014-4 / correctif D5 (settings conditionnels `-Pchannel`, bloc `repositories` de projet supprimé, 2 `platform(BOM JitPack)` retirées, shim `0.0.19`) | n/a | n/a (local = build, non lancé)
 | 007 | 2026-12-29 | CNV-21-2 rollout conventions `0.0.56` (6 pins, bloc cucumberTest redondant supprimé) | n/a | compileKotlin + validatePlugins + help VERTS
 | 011 | 2026-12-31 | BUREAU-2 CreateOffice task (scaffold `office/`, `metadata.json`, `git init` local, 6 tests) | 7/7 PASS | test + ktlintCheck + validatePlugins + checkKotlinAbi VERTS
+| 012 | 2026-12-31 | CNV-HYG-3 rollout (`education.cccp.build.hygiene` par substitution source, `CHANGELOG.md` racine, gardes VERTES) | n/a | compileKotlin + compileTestKotlin + ktlintCheck + validatePlugins + verifyActionsPinned/verifyChangelogEntry/verifyEvals VERTS
 |===
 
 == Session 002 — JitPack mirror (CNV-16) — 2026-11-09

@@ -111,3 +111,8 @@ _Constat mesurÃ© sur disque._
 * Rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`.
 
 * [x] BUREAU-2 â CreateOffice task (tÃ¢che `createOffice`, domaine pur, `metadata.json`, `git init` local, 6 tests) â S-011. Aucun bump/publication, surface consommateur modifiÃ©e ? oui. Rapport `.agents/sessions/011-bureau-2-create-office.adoc`.
+
+== ✅ CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source (TERMINÉ session 012 — 2026-12-31)
+
+* Livré : `includeBuild` conditionnel du source `conventions-gradle` ; `id("education.cccp.build.hygiene")` + `hygieneConventions` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; `CHANGELOG.md` racine ; `.gitignore` `.deps/`.
+* Vérifs locales `--offline` : `compileKotlin compileTestKotlin ktlintCheck validatePlugins` VERT ; `verifyActionsPinned verifyChangelogEntry verifyEvals` VERT (`ACTIONS PIN OK: 0 file(s)`). Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**. Rapport `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.

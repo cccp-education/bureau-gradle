@@ -1,14 +1,15 @@
 = INDEX.adoc — Roadmap & Statut EPICs — bureau-gradle
 :jbake-status: EAGER
 
-_Dernière mise à jour : 2026-12-31 — Session 011 — BUREAU-2 `createOffice` ✅ : tâche Gradle (groupe `bureau`) + domaine pur `OfficePlanner`/`OfficeApplier`/`OfficePathGuard`/`OfficeTemplate` + `metadata.json` déterministe + `git init` local idempotent ; 6 nouveaux tests (7/7 PASS) ; `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur **oui** (tâche + `dryRun`/`initGit`) ; rapport `.agents/sessions/011-bureau-2-create-office.adoc`._
+_Dernière mise à jour : 2026-12-31 — Session 012 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (`bureau-plugin/settings.gradle.kts` `includeBuild` conditionnel, `build.gradle.kts` `hygiene` avec `actionsPinned.rootDir` racine dépôt et `changelog.file = "../CHANGELOG.md"`, `CHANGELOG.md` racine, `.gitignore` `.deps/`) ; gates locales `compileKotlin compileTestKotlin ktlintCheck validatePlugins` + `verifyActionsPinned verifyChangelogEntry verifyEvals` VERTES ; aucun bump/publication/tag/train ; surface consommateur **non** ; rapport `.agents/sessions/012-cnv-hyg-3-source-rollout.adoc`.
+_Dernière mise à jour (antérieure) : 2026-12-31 — Session 011 — BUREAU-2 `createOffice` ✅ : tâche Gradle (groupe `bureau`) + domaine pur `OfficePlanner`/`OfficeApplier`/`OfficePathGuard`/`OfficeTemplate` + `metadata.json` déterministe + `git init` local idempotent ; 6 nouveaux tests (7/7 PASS) ; `ktlintCheck` + `validatePlugins` + `checkKotlinAbi` VERTS ; aucun bump/publication/tag ; surface consommateur **oui** (tâche + `dryRun`/`initGit`) ; rapport `.agents/sessions/011-bureau-2-create-office.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-30 — Session 010 — CNV-25 : Central Portal / nmcp centralisé (conventions `0.0.61`) : `settings.gradle.kts` sans plugin nmcp/`globalProps`/`nmcpSettings`, bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `gradle.lockfile` réaligné (`workspace-bom 0.0.127 → 0.0.278` sur `functionalTest*`/`test*`) ; gates locales VERTS + `verifyCentralPortalCentralized` ; pas de workflow CI dans le dépôt ; aucun bump/publication/tag ; surface consommateur **non** modifiée ; rapport `.agents/sessions/010-nmcp-centralized-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 009 — CNV-21-4 pilote 2 convention `quality` (ABI dump + lockfiles + gates VERTS) ; rapport `.agents/sessions/009-cnv-21-4-quality-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 008 — CNV-21-4 : settings plugin `build.workspace` (0.0.57), catalogue `0.0.268`, compiles + validatePlugins VERTS (ktlint préexistant) ; rapport `.agents/sessions/008-cnv-21-4-settings-plugin-rollout.adoc`._
 _Dernière mise à jour (antérieure) : 2026-12-29 — Session 007 — CNV-21-2 : rollout conventions `0.0.56` (6 pins), bloc `cucumberTest` redondant supprimé_
 *Dernière mise à jour* : 2026-11-15 (Session 004 — GBL-014-5 : settings conditionnels `-Pchannel` + correctif D5 + shim conventions `0.0.19`.)
-*Session terminée* : 011 — BUREAU-2 CreateOffice task ✅
-*Session à venir* : 012 — BUREAU-3 PullMaterial task (MaterialUpdateContract + git pull).
+*Session terminée* : 012 — CNV-HYG-3 rollout (hygiène par substitution source) ✅
+*Session à venir* : 013 — BUREAU-3 PullMaterial task (MaterialUpdateContract + git pull).
 
 == Vision — Bureau de l'apprenant
 
